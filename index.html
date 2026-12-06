@@ -27,16 +27,9 @@ body{background:var(--cream);color:var(--ink);font-family:"Shantell Sans",ui-rou
 h1{margin:clamp(18px,3.5vh,32px) 0 0;font-weight:800;line-height:1;letter-spacing:-.01em;font-size:clamp(44px,9vw,92px)}
 h1 .friends{color:#C8641E}
 .sub{margin:16px auto 0;max-width:28ch;font-size:clamp(17px,2.2vw,21px);line-height:1.4;color:var(--soft);font-weight:600}
-.cta{margin-top:clamp(20px,3.5vh,30px);width:min(460px,100%)}
-form{display:flex;gap:8px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px;box-shadow:0 5px 0 var(--ink)}
-input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:17px;font-weight:600;color:var(--ink);padding:0 10px 0 16px}
-input::placeholder{color:#A8957E}
-button{border:0;cursor:pointer;background:var(--ink);color:var(--cream);font:inherit;font-weight:800;font-size:17px;padding:14px 22px;border-radius:999px;white-space:nowrap;transition:transform .12s}
-button:active{transform:scale(.96)}
-button[disabled]{opacity:.6;cursor:default}
-.store{display:none;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:var(--ink);color:var(--cream);font-weight:800;font-size:19px;padding:16px 30px;border-radius:999px;white-space:nowrap;box-shadow:0 5px 0 #000}
-.note{margin:12px 0 0;font-size:15px;font-weight:600;color:var(--soft);min-height:1.4em}
-.note.ok{color:#3C6E2A}.note.err{color:#B4532A}
+.cta{margin-top:clamp(22px,4vh,34px)}
+.join{display:inline-block;text-decoration:none;background:var(--ink);color:var(--cream);font-weight:800;font-size:clamp(19px,2.4vw,22px);padding:17px 38px;border-radius:999px;white-space:nowrap;box-shadow:0 5px 0 #000;transition:transform .12s}
+.join:hover{transform:translateY(-2px)}.join:active{transform:translateY(2px);box-shadow:0 2px 0 #000}
 .art{margin-top:auto;width:min(980px,118vw,calc(100svh * 1.05));display:block;line-height:0;pointer-events:none}
 .art img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 98%);mask-image:linear-gradient(to bottom,#000 62%,transparent 98%);animation:bob 6s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -45,7 +38,6 @@ footer{background:var(--cream);color:var(--soft);text-align:center;padding:26px 
 footer a{color:var(--ink);text-decoration:none;margin:0 10px;white-space:nowrap}
 footer a:hover{text-decoration:underline}
 footer p{margin:10px 0 0;opacity:.75;font-size:13px}
-@media (max-width:420px){form{flex-direction:column;border-radius:26px;padding:8px}input{padding:12px 14px;text-align:center}button{width:100%}}
 </style>
 </head>
 <body>
@@ -54,12 +46,7 @@ footer p{margin:10px 0 0;opacity:.75;font-size:13px}
   <h1>Read with <span class="friends">friends</span></h1>
   <p class="sub">Join our early waitlist and we’ll message you when we launch!! &lt;3</p>
   <div class="cta">
-    <form id="wait" novalidate>
-      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Email address" required>
-      <button id="join" type="submit">Join the waitlist</button>
-    </form>
-    <a class="store" id="store" href="https://apps.apple.com/app/id6842691518">Download on the App Store</a>
-    <p class="note" id="note"></p>
+    <a class="join" id="join" href="https://app.youform.com/forms/xu6xhwf8">Join the waitlist</a>
   </div>
   <div class="art"><img src="/img/campfire.webp" width="1600" height="1143" alt="Three cute characters reading books around a campfire on a tiny planet"></div>
 </main>
@@ -68,23 +55,9 @@ footer p{margin:10px 0 0;opacity:.75;font-size:13px}
   <p>© 2026 BooksVille</p>
 </footer>
 <script>
-// Flip LIVE to true once the app is on the App Store: the waitlist form turns into the download button.
+// At launch set LIVE to true: the button becomes "Download on the App Store".
 const LIVE = false;
-const SB = "https://rllcqmhrdirjbxijsbnz.supabase.co", KEY = "sb_publishable_fZ4t5hv3bHpn3UUXr0Voow_vlIzXV2v";
-const form = document.getElementById('wait'), note = document.getElementById('note'), btn = document.getElementById('join'), email = document.getElementById('email');
-if (LIVE) { form.style.display = 'none'; document.getElementById('store').style.display = 'inline-flex'; note.textContent = 'Free on iPhone'; }
-const say = (t, c) => { note.textContent = t; note.className = 'note ' + (c || ''); };
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const v = email.value.trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { say('That email doesn’t look right.', 'err'); email.focus(); return; }
-  btn.disabled = true; btn.textContent = 'Joining…';
-  try {
-    const r = await fetch(SB + '/rest/v1/waitlist', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ email: v, source: 'site' }) });
-    if (r.ok || r.status === 409) { form.style.display = 'none'; say('You’re on the list! We’ll email you when BooksVille opens.', 'ok'); }
-    else throw 0;
-  } catch { say('Something went wrong. Try again?', 'err'); btn.disabled = false; btn.textContent = 'Join the waitlist'; }
-});
+if (LIVE) { const b = document.getElementById('join'); b.href = 'https://apps.apple.com/app/id6842691518'; b.textContent = 'Download on the App Store'; }
 </script>
 </body>
 </html>
