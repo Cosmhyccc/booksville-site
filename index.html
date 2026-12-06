@@ -14,17 +14,19 @@
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" as="image" href="/img/logo.webp">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/shantell.woff2" crossorigin>
 <style>
+@font-face{font-family:'Shantell Sans';src:url(/fonts/shantell.woff2) format('woff2');font-weight:300 800;font-display:swap}
 :root{--cream:#FDF0D5;--ink:#1E1611;--soft:#6B5A47;--grass:#5E6623}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--cream);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--cream);color:var(--ink);font-family:"Shantell Sans",ui-rounded,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(20px,5vh,48px) 20px 0;
   background:radial-gradient(120% 70% at 50% 100%,#FFE3B0 0%,rgba(255,227,176,0) 60%),var(--cream)}
 .logo{width:min(440px,78vw);height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(120,60,10,.18))}
-h1{margin:clamp(18px,3.5vh,32px) 0 0;font-weight:900;line-height:.95;letter-spacing:-.02em;font-size:clamp(46px,10vw,104px)}
-h1 .friends{display:block;color:#fff;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;letter-spacing:.01em}
-.sub{margin:16px auto 0;max-width:30ch;font-size:clamp(17px,2.2vw,21px);line-height:1.4;color:var(--soft);font-weight:600}
+h1{margin:clamp(18px,3.5vh,32px) 0 0;font-weight:800;line-height:1;letter-spacing:-.01em;font-size:clamp(44px,9vw,92px)}
+h1 .friends{color:#C8641E}
+.sub{margin:16px auto 0;max-width:28ch;font-size:clamp(17px,2.2vw,21px);line-height:1.4;color:var(--soft);font-weight:600}
 .cta{margin-top:clamp(20px,3.5vh,30px);width:min(460px,100%)}
 form{display:flex;gap:8px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px;box-shadow:0 5px 0 var(--ink)}
 input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:17px;font-weight:600;color:var(--ink);padding:0 10px 0 16px}
@@ -49,15 +51,15 @@ footer p{margin:10px 0 0;opacity:.75;font-size:13px}
 <body>
 <main class="hero">
   <img class="logo" src="/img/logo.webp" width="1100" height="367" alt="BooksVille">
-  <h1>Read with <span class="friends">FRIENDS</span></h1>
-  <p class="sub">Grab a seat by the campfire. Read your own books together, keep your streak glowing.</p>
+  <h1>Read with <span class="friends">friends</span></h1>
+  <p class="sub">Join our early waitlist and we’ll message you when we launch!! &lt;3</p>
   <div class="cta">
     <form id="wait" novalidate>
       <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Email address" required>
       <button id="join" type="submit">Join the waitlist</button>
     </form>
     <a class="store" id="store" href="https://apps.apple.com/app/id6842691518">Download on the App Store</a>
-    <p class="note" id="note">Coming soon to iPhone</p>
+    <p class="note" id="note"></p>
   </div>
   <div class="art"><img src="/img/campfire.webp" width="1600" height="1143" alt="Three cute characters reading books around a campfire on a tiny planet"></div>
 </main>
