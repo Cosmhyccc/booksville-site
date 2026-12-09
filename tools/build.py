@@ -111,6 +111,12 @@ for name in sorted(os.listdir(os.path.join(root, "src/posts"))):
     posts.append(meta)
 posts.sort(key=lambda p: (p["date"], p.get("time", "00:00")), reverse=True)
 
+AUTHOR_LD = {"@type": "Person", "name": "Saif Ali", "url": SITE + "/about/#founder", "jobTitle": "Founder",
+             "worksFor": {"@type": "Organization", "name": "BooksVille", "url": SITE + "/"}}
+AUTHOR_BOX = ('<aside class="author-box"><img src="/img/icon-180.png" width="56" height="56" alt="BooksVille app icon">'
+              '<p><strong>Saif Ali</strong> is the founder of BooksVille, an iPhone app for reading with friends around a cozy campfire. '
+              'He writes about books, reading habits and reading together. <a href="/about/#founder">More about Saif</a></p></aside>')
+
 for p in posts:
     path = f"/blog/{p['slug']}/"
     pages.append(path)
@@ -120,7 +126,7 @@ for p in posts:
         "headline": p["title"], "description": p["description"],
         "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
         "image": SITE + image, "url": SITE + path, "mainEntityOfPage": SITE + path,
-        "author": {"@type": "Organization", "name": "BooksVille", "url": SITE + "/"},
+        "author": AUTHOR_LD,
         "publisher": {"@type": "Organization", "name": "BooksVille", "logo": {"@type": "ImageObject", "url": SITE + "/img/icon-512.png"}},
     }
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
@@ -131,8 +137,8 @@ for p in posts:
     hero = (f'<img class="hero-img" src="{p["hero"]}" width="1600" height="1143" alt="{html.escape(p.get("hero_alt", ""))}" fetchpriority="high">'
             if p.get("hero") else "")
     article = (f'<article>\n<h1>{html.escape(p["title"])}</h1>\n'
-               f'<p class="meta"><time datetime="{p["date"]}">{nice_date(p["date"])}</time> · BooksVille team</p>\n'
-               f'{hero}\n<div class="prose">\n{p["body"]}\n</div>\n</article>\n{DOWNLOAD}')
+               f'<p class="meta"><time datetime="{p["date"]}">{nice_date(p["date"])}</time> · By <a href="/about/#founder" rel="author">Saif Ali</a></p>\n'
+               f'{hero}\n<div class="prose">\n{p["body"]}\n</div>\n{AUTHOR_BOX}\n</article>\n{DOWNLOAD}')
     write(f"blog/{p['slug']}/index.html", layout(path, f"{p['title']} | BooksVille", p["description"], article, "/blog/",
                                                image=image, schema=schema, og_type="article"))
 
