@@ -58,7 +58,8 @@ def layout(path, title, description, body, current, image="/img/campfire.png", s
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6842691518">
-<link rel="icon" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/img/icon-512.png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="alternate" type="application/rss+xml" title="BooksVille blog" href="/feed.xml">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/shantell.woff2" crossorigin>
@@ -119,7 +120,7 @@ for p in posts:
         "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
         "image": SITE + image, "url": SITE + path, "mainEntityOfPage": SITE + path,
         "author": {"@type": "Organization", "name": "BooksVille", "url": SITE + "/"},
-        "publisher": {"@type": "Organization", "name": "BooksVille", "logo": {"@type": "ImageObject", "url": SITE + "/img/icon-180.png"}},
+        "publisher": {"@type": "Organization", "name": "BooksVille", "logo": {"@type": "ImageObject", "url": SITE + "/img/icon-512.png"}},
     }
     hero = (f'<img class="hero-img" src="{p["hero"]}" width="1600" height="1143" alt="{html.escape(p.get("hero_alt", ""))}" fetchpriority="high">'
             if p.get("hero") else "")
