@@ -34,3 +34,11 @@ footer{color:var(--soft);text-align:center;padding:26px 20px calc(30px + env(saf
 footer a{display:inline-block;color:var(--ink);text-decoration:none;margin:0 clamp(5px,1.6vw,10px);white-space:nowrap}
 footer a:hover{text-decoration:underline}
 footer p{margin:10px 0 0;opacity:.75;font-size:13px}
+.prose .picks{width:100%;border-collapse:collapse;margin:18px 0 26px;font-size:.95em;line-height:1.45}
+.prose .picks th,.prose .picks td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid rgba(30,22,17,.14)}
+.prose .picks th{font-family:"Shantell Sans",system-ui,sans-serif;font-size:.9em}
+.prose .picks td{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;color:#3A2E24}
+.prose .picks td:first-child{font-weight:600;color:var(--ink)}
+.prose .takeaways{border:2px solid var(--ink);border-radius:14px;padding:14px 18px 6px;margin:18px 0 26px}
+.prose .takeaways h2{margin-top:0;font-size:1.1em}
+@media (max-width:520px){.prose .picks:not(.wide) th:nth-child(2),.prose .picks:not(.wide) td:nth-child(2){display:none}}

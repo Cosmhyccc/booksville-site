@@ -115,14 +115,19 @@ for p in posts:
     path = f"/blog/{p['slug']}/"
     pages.append(path)
     image = p.get("image", "/img/campfire.png")
-    schema = {
-        "@context": "https://schema.org", "@type": "BlogPosting",
+    post_ld = {
+        "@type": "BlogPosting",
         "headline": p["title"], "description": p["description"],
         "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
         "image": SITE + image, "url": SITE + path, "mainEntityOfPage": SITE + path,
         "author": {"@type": "Organization", "name": "BooksVille", "url": SITE + "/"},
         "publisher": {"@type": "Organization", "name": "BooksVille", "logo": {"@type": "ImageObject", "url": SITE + "/img/icon-512.png"}},
     }
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"},
+        {"@type": "ListItem", "position": 3, "name": p["title"], "item": SITE + path}]}
+    schema = {"@context": "https://schema.org", "@graph": [post_ld, crumbs]}
     hero = (f'<img class="hero-img" src="{p["hero"]}" width="1600" height="1143" alt="{html.escape(p.get("hero_alt", ""))}" fetchpriority="high">'
             if p.get("hero") else "")
     article = (f'<article>\n<h1>{html.escape(p["title"])}</h1>\n'
