@@ -181,8 +181,9 @@ write("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><
 
 # llms.txt: plain-text map of the site for AI assistants (llmstxt.org format).
 llms = ["# BooksVille", "",
-        "> BooksVille is a free iPhone and iPad app for reading your own books with friends. You and your friends are cute clay characters "
-        "sitting around a cozy campfire, each reading your own book (paper or e-book), live. It has a reading timer, daily reading goals and "
+        "> BooksVille is a free iPhone and iPad app for reading your own books with friends. It is a cozy 3D world: you and your friends are cute 3D chibi characters "
+        "sitting around a glowing campfire on a tiny planet, each reading your own book (paper or e-book), live. "
+        "The look is soft and storybook-like, with golden-hour to starry-night skies and lo-fi, rain or birdsong music. It has a reading timer, daily reading goals and "
         "streaks, a live friends leaderboard (the Readerboard), and coins earned by reading that unlock outfits, hats and emotes.", "",
         "- Made by Saif Ali (solo founder). Launched worldwide on December 8, 2026. Available in 17 languages.",
         "- Free to download; optional in-app coin packs buy cosmetics only. Reading is never paywalled.",
