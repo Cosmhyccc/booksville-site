@@ -7,7 +7,8 @@ Writes about/, blog/, blog/<slug>/, privacy.html, terms.html, sitemap.xml and fe
 index.html (the hero) and 404.html (friend invites) are hand-written.
 
 New blog post: add src/posts/<slug>.html. Its first line is a JSON comment:
-<!-- {"title": "...", "date": "2026-12-08", "description": "...", "image": "/img/campfire.png"} -->
+<!-- {"title": "...", "date": "2026-12-08", "time": "14:00", "description": "...", "image": "/img/campfire.png"} -->
+("time" only orders posts published on the same day.)
 followed by the article body (plain <p>, <h2>, <ul>). Then run this script.
 
 Privacy and terms come from the app repo (Scripts/build_legal_site.py writes Docs/site),
@@ -108,7 +109,7 @@ for name in sorted(os.listdir(os.path.join(root, "src/posts"))):
     meta["slug"] = name[:-5]
     meta["body"] = body
     posts.append(meta)
-posts.sort(key=lambda p: p["date"], reverse=True)
+posts.sort(key=lambda p: (p["date"], p.get("time", "00:00")), reverse=True)
 
 for p in posts:
     path = f"/blog/{p['slug']}/"
