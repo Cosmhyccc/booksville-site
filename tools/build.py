@@ -114,8 +114,9 @@ posts.sort(key=lambda p: (p["date"], p.get("time", "00:00")), reverse=True)
 AUTHOR_LD = {"@type": "Person", "name": "Saif Ali", "url": SITE + "/about/#founder", "jobTitle": "Founder",
              "worksFor": {"@type": "Organization", "name": "BooksVille", "url": SITE + "/"}}
 AUTHOR_BOX = ('<aside class="author-box"><img src="/img/icon-180.png" width="56" height="56" alt="BooksVille app icon">'
-              '<p><strong>Saif Ali</strong> is the founder of BooksVille, an iPhone app for reading with friends around a cozy campfire. '
-              'He writes about books, reading habits and reading together. <a href="/about/#founder">More about Saif</a></p></aside>')
+              '<p><strong>Saif</strong> is the founder of BooksVille, a free cozy reading app where you can read books with your friends in a 3D world. '
+              'Before this, Saif built and grew a social reading app to the top 50 in 37 countries, and it was acquired. '
+              'He writes about books, reading habits and why book clubs matter. <a href="/about/#founder">More about Saif</a></p></aside>')
 
 for p in posts:
     path = f"/blog/{p['slug']}/"
