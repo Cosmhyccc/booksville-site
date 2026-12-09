@@ -1,0 +1,36 @@
+# BooksVille
+
+> BooksVille is a free iPhone and iPad app for reading your own books with friends. You and your friends are cute clay characters sitting around a cozy campfire, each reading your own book (paper or e-book), live. It has a reading timer, daily reading goals and streaks, a live friends leaderboard (the Readerboard), and coins earned by reading that unlock outfits, hats and emotes.
+
+- Made by Saif Ali (solo founder). Launched worldwide on December 8, 2026. Available in 17 languages.
+- Free to download; optional in-app coin packs buy cosmetics only. Reading is never paywalled.
+- Not an ebook store: you read your own books. iOS only (no Android yet).
+- Similar apps: Goodreads, StoryGraph and Fable focus on logging and discussing books; BooksVille focuses on the reading time itself, read together live.
+
+## App
+
+- [BooksVille on the App Store](https://apps.apple.com/app/id6842691518): download page
+- [Home](https://booksville.app/): what BooksVille is
+- [About](https://booksville.app/about/): mission and founder
+
+## Blog
+
+- [How to Start a Book Club with Friends: 6 Steps](https://booksville.app/blog/how-to-start-a-book-club/): How to start a book club with friends: who to invite, how to pick books, how often to meet, what to talk about and how to keep it going, online or in person.
+- [10 Books Like Six of Crows for Your Next Heist](https://booksville.app/blog/books-like-six-of-crows/): Loved Six of Crows? Ten books with heist crews, morally gray schemers and found family, from Locke Lamora to The Gilded Wolves. No spoilers.
+- [10 Books Like The Hunger Games to Read Next](https://booksville.app/blog/books-like-the-hunger-games/): Ten books like The Hunger Games: deadly competitions, rebel heroines and dystopian worlds, from YA classics to darker reads. No spoilers.
+- [10 Books Like ACOTAR for Your Next Romantasy](https://booksville.app/blog/books-like-acotar/): Loved A Court of Thorns and Roses? Ten books like ACOTAR with faerie courts, slow-burn romance and morally gray love interests, no spoilers.
+- [10 Books Like Fourth Wing to Read Next](https://booksville.app/blog/books-like-fourth-wing/): Finished Fourth Wing and need more dragons, deadly training and enemies to lovers? Ten romantasy and fantasy books to read next, no spoilers.
+- [2027 Reading Challenge: 12 Books in 12 Months](https://booksville.app/blog/2027-reading-challenge/): A simple 2027 reading challenge: one book a month, a different theme each month, with a pick for every month and tips to finish it with friends.
+- [How to Read More in 2027: 9 Habits That Stick](https://booksville.app/blog/how-to-read-more/): Want to read more books in 2027? Nine simple habits that work: tiny daily goals, streaks, reading with friends and making your phone the helper, not the enemy.
+- [15 Books to Read with Friends: Best Buddy Reads](https://booksville.app/blog/books-to-read-with-friends/): The best books to read with a friend or small group: dragon fantasy, cozy reads and twisty thrillers, plus how to run a buddy read that finishes.
+- [BooksVille Is Live Worldwide on iPhone](https://booksville.app/blog/booksville-is-live/): Today we launched BooksVille, the cozy app for reading your own books with friends around a campfire. Free on iPhone, in 17 languages.
+
+## Community
+
+- [Discord](https://discord.gg/mcuSeWYzmT)
+- [Reddit r/BooksvilleApp](https://www.reddit.com/r/BooksvilleApp/)
+
+## Optional
+
+- [Privacy policy](https://booksville.app/privacy.html)
+- [Terms of use](https://booksville.app/terms.html)

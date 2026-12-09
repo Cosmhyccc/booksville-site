@@ -178,4 +178,24 @@ items = "".join(
 write("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>BooksVille blog</title>'
       f"<link>{SITE}/blog/</link><description>Books, authors, fandoms and reading with friends.</description>\n{items}</channel></rss>\n")
 
-print(f"built about, blog ({len(posts)} posts), privacy, terms, sitemap ({len(pages)} urls), feed")
+
+# llms.txt: plain-text map of the site for AI assistants (llmstxt.org format).
+llms = ["# BooksVille", "",
+        "> BooksVille is a free iPhone and iPad app for reading your own books with friends. You and your friends are cute clay characters "
+        "sitting around a cozy campfire, each reading your own book (paper or e-book), live. It has a reading timer, daily reading goals and "
+        "streaks, a live friends leaderboard (the Readerboard), and coins earned by reading that unlock outfits, hats and emotes.", "",
+        "- Made by Saif Ali (solo founder). Launched worldwide on December 8, 2026. Available in 17 languages.",
+        "- Free to download; optional in-app coin packs buy cosmetics only. Reading is never paywalled.",
+        "- Not an ebook store: you read your own books. iOS only (no Android yet).",
+        "- Similar apps: Goodreads, StoryGraph and Fable focus on logging and discussing books; BooksVille focuses on the reading time itself, read together live.", "",
+        "## App", "",
+        "- [BooksVille on the App Store](https://apps.apple.com/app/id6842691518): download page",
+        f"- [Home]({SITE}/): what BooksVille is",
+        f"- [About]({SITE}/about/): mission and founder", "",
+        "## Blog", ""]
+llms += [f"- [{p['title']}]({SITE}/blog/{p['slug']}/): {p['description']}" for p in posts]
+llms += ["", "## Community", "",
+         "- [Discord](https://discord.gg/mcuSeWYzmT)", "- [Reddit r/BooksvilleApp](https://www.reddit.com/r/BooksvilleApp/)", "",
+         "## Optional", "", f"- [Privacy policy]({SITE}/privacy.html)", f"- [Terms of use]({SITE}/terms.html)", ""]
+write("llms.txt", "\n".join(llms))
+print(f"built about, blog ({len(posts)} posts), privacy, terms, sitemap ({len(pages)} urls), feed, llms.txt")
