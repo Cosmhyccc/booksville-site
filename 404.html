@@ -57,7 +57,9 @@ if (m) {
   const who = document.createElement('span'); who.className = 'who'; who.textContent = '@' + name;
   title.append(who, document.createTextNode(' wants to read with you'));
   document.getElementById('sub').textContent = 'Join them around the campfire on BooksVille.';
-  document.getElementById('hint').textContent = 'Then search for @' + name + ' in Add friends.';
+  document.getElementById('hint').textContent = 'Open BooksVille after it installs and @' + name + ' will be there to add.';
+  // The App Store forgets where people came from. Copy the invite so the app can find @name on its first launch.
+  get.addEventListener('click', () => { try { navigator.clipboard.writeText('https://booksville.app/u/' + name); } catch (e) {} });
   document.title = '@' + name + ' wants to read with you on BooksVille';
 } else {
   document.getElementById('hint').remove();
