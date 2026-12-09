@@ -1,0 +1,35 @@
+@font-face{font-family:'Shantell Sans';src:url(/fonts/shantell.woff2) format('woff2');font-weight:300 800;font-display:swap}
+:root{--cream:#FDF0D5;--paper:#FFF8EA;--ink:#1E1611;--soft:#6B5A47;--fire:#C8641E}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:"Shantell Sans",ui-rounded,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:980px;margin:0 auto;padding:14px 20px}
+.nav .home img{height:38px;width:auto;display:block}
+.nav ul{display:flex;gap:clamp(14px,4vw,28px);list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--fire)}
+.nav.bare{justify-content:flex-end;position:absolute;top:0;left:0;right:0;z-index:2}
+.page{max-width:680px;margin:0 auto;padding:clamp(28px,6vh,56px) 20px 64px}
+.page h1{font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1.08;margin:0 0 10px}
+.page .meta{color:var(--soft);font-weight:600;margin:0 0 28px}
+.page h2{font-weight:800;font-size:clamp(22px,3.2vw,28px);margin:38px 0 8px;line-height:1.2}
+.prose p,.prose li{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.65;color:#3A2E24}
+.prose p{margin:0 0 16px}
+.prose ul{padding-left:22px;margin:0 0 16px}.prose li{margin:0 0 6px}
+.prose a{color:#B4532A}
+.prose strong{color:var(--ink)}
+.hero-img{width:100%;height:auto;display:block;border-radius:22px;margin:6px 0 28px;background:var(--paper)}
+.cta{margin-top:36px;text-align:center}
+.join{display:inline-flex;align-items:center;justify-content:center;gap:.55em;text-decoration:none;background:var(--ink);color:var(--cream);font-weight:800;font-size:clamp(16px,4.4vw,22px);padding:17px clamp(22px,6vw,38px);max-width:calc(100vw - 32px);border-radius:999px;white-space:nowrap;box-shadow:0 5px 0 #000;transition:transform .12s}
+.join svg{width:1.05em;height:1.05em;fill:#fff;flex:none;margin-top:-.12em}
+.join:hover{transform:translateY(-2px)}.join:active{transform:translateY(2px);box-shadow:0 2px 0 #000}
+.posts{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.post-card a{display:block;text-decoration:none;color:inherit;background:var(--paper);border:2px solid var(--ink);border-radius:22px;padding:22px;box-shadow:0 4px 0 var(--ink);transition:transform .12s}
+.post-card a:hover{transform:translateY(-2px)}
+.post-card h2{margin:0 0 6px;font-size:24px}
+.post-card p{margin:0;color:var(--soft);font-weight:600;line-height:1.45}
+.post-card .date{font-size:14px;margin-bottom:8px}
+footer{color:var(--soft);text-align:center;padding:26px 20px calc(30px + env(safe-area-inset-bottom));font-weight:600;font-size:15px}
+footer a{color:var(--ink);text-decoration:none;margin:0 clamp(5px,1.6vw,10px);white-space:nowrap}
+footer a:hover{text-decoration:underline}
+footer p{margin:10px 0 0;opacity:.75;font-size:13px}
