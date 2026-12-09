@@ -31,6 +31,6 @@ body{background:var(--cream);color:var(--ink);font-family:"Shantell Sans",ui-rou
 .post-card p{margin:0;color:var(--soft);font-weight:600;line-height:1.45}
 .post-card .date{font-size:14px;margin-bottom:8px}
 footer{color:var(--soft);text-align:center;padding:26px 20px calc(30px + env(safe-area-inset-bottom));font-weight:600;font-size:15px}
-footer a{color:var(--ink);text-decoration:none;margin:0 clamp(5px,1.6vw,10px);white-space:nowrap}
+footer a{display:inline-block;color:var(--ink);text-decoration:none;margin:0 clamp(5px,1.6vw,10px);white-space:nowrap}
 footer a:hover{text-decoration:underline}
 footer p{margin:10px 0 0;opacity:.75;font-size:13px}
