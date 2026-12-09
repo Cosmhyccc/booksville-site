@@ -35,7 +35,7 @@ def nav(current):
 
 
 FOOTER = """<footer>
-  <a href="/about/">About</a>·<a href="/blog/">Blog</a>·<a href="/privacy.html">Privacy</a>·<a href="/terms.html">Terms</a>·<a href="https://www.reddit.com/r/BooksvilleApp/">Reddit</a>·<a href="mailto:saifalibss@gmail.com">Contact</a>
+  <a href="/about/">About</a>·<a href="/blog/">Blog</a>·<a href="/privacy.html">Privacy</a>·<a href="/terms.html">Terms</a>·<a href="https://discord.gg/mcuSeWYzmT">Discord</a>·<a href="https://www.reddit.com/r/BooksvilleApp/">Reddit</a>·<a href="mailto:saifalibss@gmail.com">Contact</a>
   <p>© 2026 BooksVille</p>
 </footer>"""
 
