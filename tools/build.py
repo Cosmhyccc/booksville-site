@@ -177,8 +177,8 @@ tool_cards = "\n".join(
     f'<li class="post-card"><a href="/tools/{t["slug"]}/"><h2>{html.escape(t["heading"])}</h2><p>{html.escape(t["card"])}</p></a></li>'
     for t in tools)
 write("tools/index.html", layout("/tools/", "Free Reading Tools and Calculators | BooksVille",
-      "Free reading tools from BooksVille: work out how long a book takes to read, plan your reading goals and more. No sign-up.",
-      f'<h1>Free reading tools</h1>\n<p class="meta">Little calculators for readers. Free, no sign-up.</p>\n<ul class="posts">\n{tool_cards}\n</ul>',
+      "Free reading tools from BooksVille: a reading time calculator, a printable 2027 reading tracker and more. No sign-up.",
+      f'<h1>Free reading tools</h1>\n<p class="meta">Calculators and printables for readers. Free, no sign-up.</p>\n<ul class="posts">\n{tool_cards}\n</ul>',
       "/tools/"))
 
 # Privacy and terms: take the text from the app repo's generated copy when it's there.
