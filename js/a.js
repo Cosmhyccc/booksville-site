@@ -37,6 +37,7 @@ mixpanel.init("b265f5d820b5fce010be7104e75b044f", {
     return "Not Found";
   }
   var slug = (path.match(/^\/(?:blog|tools|e)\/([^\/]+)/) || [])[1] || "";
+  mixpanel.unregister("platform");   // tag from the first version (Dec 12); "Platform" replaces it
   mixpanel.register({ "App": "BooksVille", "Platform": "Website", "Page": path, "Page Type": type() });
   mixpanel.register_once({ "First Source": source(), "First Page": path });
 
