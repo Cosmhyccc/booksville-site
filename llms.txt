@@ -16,6 +16,7 @@
 ## Free tools
 
 - [Reading time calculator](https://booksville.app/tools/reading-time-calculator/): Free reading time calculator. Enter a book's page count and your reading speed to see how many hours it takes and how many days at your daily pace.
+- [Free printable reading tracker 2027](https://booksville.app/tools/printable-reading-tracker/): Free printable 2027 reading tracker PDF: a year-at-a-glance reading habit tracker, a 52-book reading log, a monthly reading log and a TBR list. No sign-up.
 
 ## Blog
 
