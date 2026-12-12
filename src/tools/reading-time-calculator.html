@@ -1,0 +1,53 @@
+<!-- {"title": "Reading Time Calculator: How Long to Read a Book", "heading": "Reading time calculator", "card": "How long will this book take you? Enter the pages and your speed to get hours, days and pages a day.", "description": "Free reading time calculator. Enter a book's page count and your reading speed to see how many hours it takes and how many days at your daily pace.", "order": 1} -->
+<p class="meta">How long will your book take? Enter the page count and how fast you read.</p>
+<form class="calc" id="rt" onsubmit="return false">
+  <label>Pages in the book <input type="number" id="pages" min="1" max="10000" value="350" inputmode="numeric"></label>
+  <label>Your reading speed
+    <select id="wpm">
+      <option value="180">Slow and careful (180 words a minute)</option>
+      <option value="240" selected>Average (240 words a minute)</option>
+      <option value="300">Quick (300 words a minute)</option>
+      <option value="400">Very fast (400 words a minute)</option>
+    </select>
+  </label>
+  <label>Words per page
+    <select id="wpp">
+      <option value="200">Big print or kids' book (about 200)</option>
+      <option value="275" selected>Typical paperback (about 275)</option>
+      <option value="350">Dense hardcover (about 350)</option>
+    </select>
+  </label>
+  <label>Minutes you read a day <input type="number" id="mins" min="1" max="1440" value="30" inputmode="numeric"></label>
+</form>
+<div class="result" id="out" aria-live="polite"></div>
+<script>
+(function(){
+  var f=document.getElementById('rt'),out=document.getElementById('out');
+  function n(id){return parseFloat(document.getElementById(id).value)||0}
+  function hm(m){m=Math.round(m);var h=Math.floor(m/60),r=m%60;return (h?h+' h ':'')+(r||!h?r+' min':'')}
+  function calc(){
+    var pages=n('pages'),wpm=n('wpm'),wpp=n('wpp'),mins=n('mins');
+    if(pages<=0||mins<=0){out.innerHTML='<p>Enter the pages and your minutes a day.</p>';return}
+    var total=pages*wpp/wpm, days=Math.ceil(total/mins), ppd=Math.ceil(pages/days);
+    out.innerHTML='<p class="big">'+hm(total)+'</p><p>of reading in total.</p>'+
+      '<p>At <strong>'+mins+' minutes a day</strong> you finish in <strong>'+days+' day'+(days==1?'':'s')+'</strong>, about <strong>'+ppd+' pages a day</strong>.</p>';
+  }
+  f.addEventListener('input',calc);calc();
+})();
+</script>
+<div class="prose">
+<h2>How the calculator works</h2>
+<p><strong>Reading time = (pages × words per page) ÷ words per minute.</strong> A 350-page paperback at about 275 words a page is roughly 96,000 words. At 240 words a minute, that's about 6 hours and 40 minutes of reading.</p>
+<p>The numbers are estimates. Your real speed changes with the book: a fast thriller goes quicker than dense fantasy with maps and made-up names.</p>
+<h2>What's an average reading speed?</h2>
+<p>A 2019 review of 190 reading studies by psychologist Marc Brysbaert found that adults read silently at about <strong>238 words a minute</strong> for nonfiction and about <strong>260 words a minute</strong> for fiction (<a href="https://doi.org/10.1016/j.jml.2019.104047">Journal of Memory and Language</a>). That's why the calculator uses 240 as the average.</p>
+<h2>How to find your own speed</h2>
+<ul>
+<li>Set a timer for 5 minutes and read normally.</li>
+<li>Count the pages you read and multiply by the words per page (about 275 for most paperbacks).</li>
+<li>Divide by 5. That's your words per minute.</li>
+</ul>
+<h2>Finish books faster without speed-reading</h2>
+<p>Reading faster matters less than reading more often. Twenty or thirty minutes every day adds up to a book every week or two. Our guide on <a href="/blog/how-to-read-more/">how to read more</a> has simple ways to build the habit, and if you've fallen off, start with <a href="/blog/how-to-get-back-into-reading/">how to get back into reading</a>.</p>
+<p>It's easier with friends. In <a href="/">BooksVille</a> you and your friends read your own books around a cozy campfire, see who's reading right now and keep a daily streak going together. It's free on iPhone.</p>
+</div>

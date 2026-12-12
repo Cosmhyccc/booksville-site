@@ -13,6 +13,10 @@
 - [Home](https://booksville.app/): what BooksVille is
 - [About](https://booksville.app/about/): mission and founder
 
+## Free tools
+
+- [Reading time calculator](https://booksville.app/tools/reading-time-calculator/): Free reading time calculator. Enter a book's page count and your reading speed to see how many hours it takes and how many days at your daily pace.
+
 ## Blog
 
 - [10 Cozy Winter Books for Long, Cold Nights](https://booksville.app/blog/cozy-winter-books/): Ten cozy winter books for snowy nights, from The Snow Child to Murder on the Orient Express, grouped by mood: fairy tales, Christmas classics, mysteries.
