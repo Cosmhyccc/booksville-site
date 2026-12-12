@@ -65,7 +65,8 @@ def layout(path, title, description, body, current, image="/img/campfire.png", s
 <link rel="alternate" type="application/rss+xml" title="BooksVille blog" href="/feed.xml">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/shantell.woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
-{ld}</head>
+{ld}<script src="/js/a.js" defer></script>
+</head>
 <body>
 {nav(current)}
 <main class="page">
@@ -195,6 +196,8 @@ for name, title in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     head = re.search(r"<h1>(.*?)</h1>\s*<p class=\"(?:sub|meta)\">(.*?)</p>", text, re.S)
     inner = re.sub(r"^\s*<h1>.*?</h1>\s*<p class=\"sub\">.*?</p>", "", inner, flags=re.S)
     body = f'<h1>{head.group(1)}</h1>\n<p class="meta">{head.group(2)}</p>\n<div class="prose">\n{inner.strip()}\n</div>'
+    if name == "privacy.html":
+        body = body.replace("\n</div>", "\n<h2>This website</h2>\n<p>On booksville.app we count page visits and taps on the App Store button with Mixpanel, so we know which pages help readers find BooksVille. It records the page, where you came from and your rough location (city and country). It uses no cookies, isn’t used for ads and doesn’t follow you across other sites.</p>\n</div>")
     write(name, layout("/" + name, f"BooksVille · {title}", f"How BooksVille handles {title.lower()}.", body,
                        "/" + name if name == "privacy.html" else None))
     pages.append("/" + name)
