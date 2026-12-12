@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 Reading Challenge on BooksVille</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://booksville.app/blog/2027-reading-challenge/">
+<meta name="description" content="Read a little every day of January with friends.">
+<meta name="theme-color" content="#FDF0D5">
+<meta property="og:title" content="2027 Reading Challenge on BooksVille 📚">
+<meta property="og:description" content="Read a little every day of January with friends.">
+<meta property="og:image" content="https://booksville.app/img/campfire.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6842691518">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/img/icon-512.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/shantell.woff2" crossorigin>
+<style>
+@font-face{font-family:'Shantell Sans';src:url(/fonts/shantell.woff2) format('woff2');font-weight:300 800;font-display:swap}
+:root{--cream:#FDF0D5;--ink:#1E1611;--soft:#6B5A47}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:"Shantell Sans",ui-rounded,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(20px,5vh,48px) 20px 0;
+  background:radial-gradient(120% 70% at 50% 100%,#FFE3B0 0%,rgba(255,227,176,0) 60%),var(--cream)}
+.logo{width:min(360px,70vw);height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(120,60,10,.18))}
+h1{margin:clamp(18px,3.5vh,32px) 0 0;font-weight:800;line-height:1.05;letter-spacing:-.01em;font-size:clamp(36px,8vw,72px);max-width:14ch;overflow-wrap:anywhere}
+h1 .who{color:#C8641E}
+.sub{margin:14px auto 0;max-width:28ch;font-size:clamp(17px,2.2vw,21px);line-height:1.4;color:var(--soft);font-weight:600}
+.cta{margin-top:clamp(22px,4vh,34px)}
+.join{display:inline-block;text-decoration:none;background:var(--ink);color:var(--cream);font-weight:800;font-size:clamp(19px,2.4vw,22px);padding:17px 38px;border-radius:999px;white-space:nowrap;box-shadow:0 5px 0 #000;transition:transform .12s}
+.join:hover{transform:translateY(-2px)}.join:active{transform:translateY(2px);box-shadow:0 2px 0 #000}
+.hint{margin:16px auto 0;max-width:30ch;font-size:15px;line-height:1.4;color:var(--soft);font-weight:600}
+.art{margin-top:auto;width:min(900px,118vw,calc(100svh * 0.9));display:block;line-height:0;pointer-events:none}
+.art img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 98%);mask-image:linear-gradient(to bottom,#000 62%,transparent 98%)}
+</style>
+</head>
+<body>
+<main class="hero">
+  <a href="/"><img class="logo" src="/img/logo.webp" width="1100" height="367" alt="BooksVille"></a>
+  <h1>Read more in <span class="who">2027</span></h1>
+  <p class="sub">Set a daily reading goal and keep your streak glowing all January, with friends.</p>
+  <div class="cta"><a class="join" id="get" href="https://apps.apple.com/app/id6842691518?eventid=6846315590">Join on BooksVille</a></div>
+  <p class="hint">Want a plan for the whole year? <a href="/blog/2027-reading-challenge/" style="color:inherit">12 books in 12 months</a>.</p>
+  <div class="art"><img src="/img/campfire.webp" width="1600" height="1143" alt="Three cute characters reading books around a campfire on a tiny planet"></div>
+</main>
+<script>
+// booksville.app/e/2027-challenge: the 2027 Reading Challenge In-App Event's link. With the app installed iOS opens
+// the app instead (see .well-known/apple-app-site-association). Everyone else lands here and goes on to the event.
+setTimeout(() => { location.replace(document.getElementById('get').href); }, 1500);
+</script>
+</body>
+</html>
