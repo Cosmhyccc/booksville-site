@@ -197,7 +197,7 @@ for name, title in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     inner = re.sub(r"^\s*<h1>.*?</h1>\s*<p class=\"sub\">.*?</p>", "", inner, flags=re.S)
     body = f'<h1>{head.group(1)}</h1>\n<p class="meta">{head.group(2)}</p>\n<div class="prose">\n{inner.strip()}\n</div>'
     if name == "privacy.html":
-        body = body.replace("\n</div>", "\n<h2>This website</h2>\n<p>On booksville.app we count page visits and taps on the App Store button with Mixpanel, so we know which pages help readers find BooksVille. It records the page, where you came from and your rough location (city and country). It uses no cookies, isn’t used for ads and doesn’t follow you across other sites.</p>\n</div>")
+        body = body.replace("\n</div>", "\n<h2>This website</h2>\n<p>On booksville.app we use Mixpanel to see which pages help readers find BooksVille: the pages you visit, how far you scroll, the links you tap, where you came from and your rough location (city and country). We may also record a replay of how the page was used, with anything you type hidden. It uses no cookies, isn’t used for ads and doesn’t follow you across other sites.</p>\n</div>")
     write(name, layout("/" + name, f"BooksVille · {title}", f"How BooksVille handles {title.lower()}.", body,
                        "/" + name if name == "privacy.html" else None))
     pages.append("/" + name)
