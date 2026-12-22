@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BooksVille</title>
+<!-- Bio link for the Japanese Instagram, @busyreadinbooks. ct=instagramjp keeps its installs apart from /ig (App Analytics > Campaigns).
+     Each open also sends one "Web Bio Link Opened" event to Mixpanel, then goes straight to the App Store. -->
+<script>
+(function () {
+  var to = "https://apps.apple.com/app/apple-store/id6842691518?pt=125161326&ct=instagramjp&mt=8";
+  try {
+    var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    var e = [{ event: "Web Bio Link Opened", properties: { token: "b265f5d820b5fce010be7104e75b044f", distinct_id: id, $insert_id: id, time: Date.now(), App: "BooksVille", Platform: "Website", Page: "/jp/", Account: "busyreadinbooks" } }];
+    navigator.sendBeacon("https://api-js.mixpanel.com/track/?ip=1", new URLSearchParams({ data: JSON.stringify(e) }));
+  } catch (_) {}
+  location.replace(to);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://apps.apple.com/app/apple-store/id6842691518?pt=125161326&amp;ct=instagramjp&amp;mt=8"></noscript>
+</head>
+<body><a href="https://apps.apple.com/app/apple-store/id6842691518?pt=125161326&amp;ct=instagramjp&amp;mt=8">App StoreでBooksVilleを見る</a></body>
+</html>
